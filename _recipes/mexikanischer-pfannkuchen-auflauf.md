@@ -2,6 +2,7 @@
 
 layout: recipe
 title:  "Mexikanischer Pfannkuchen-Auflauf"
+image: mexikanischer-pfannkuchen-auflauf.jpg
 date: 2026-03-19
 servings: 4
 
