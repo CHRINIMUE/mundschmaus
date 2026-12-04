@@ -2,6 +2,7 @@
 
 layout: recipe
 title:  "Vegane Kokosbowl mit Süßkartoffel"
+image: vegane-kokosbowl-mit-suesskartoffel.jpg
 date: 2026-01-27
 servings: 2
 
