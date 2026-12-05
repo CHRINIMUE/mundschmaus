@@ -1,7 +1,11 @@
 ---
 layout: none
 ---
-const CACHE = "mundschmaus-pwa-v{{ site.time | date: "%Y%m%d%H%M%S" }}";
+// Cache-Version an der Git-Revision des Builds: Der Cache wechselt nur,
+// wenn sich der Deployed-Content wirklich aendert (neues Rezept, CSS-Fix).
+// Ohne github-metadata (lokaler Build) faellt das Datum zurueck auf die
+// Build-Zeit; der date-Filter laesst einen SHA-String unveraendert durch.
+const CACHE = "mundschmaus-pwa-v{{ site.github.build_revision | default: site.time | date: "%Y%m%d%H%M%S" | slice: 0, 12 }}";
 const OFFLINE_FALLBACK_PAGE = "{{ site.baseurl }}/offline.html";
 // Cache-Hygiene: Alte Versionen werden beim Aktivieren geloescht, und der
 // Laufzeit-Cache hat ein hartes Limit (aelteste Eintraege zuerst verworfen),
@@ -77,28 +81,33 @@ self.addEventListener("fetch", function (event) {
 
   var url = new URL(request.url);
 
-  // Navigationen (HTML): Netz zuerst, Cache als Rueckfallebene,
-  // Offline-Startseite als letzter Ausweg.
+  // Navigationen (HTML): Cache zuerst fuer sofortigen Start der App, im
+  // Hintergrund wird die aktuelle Version geladen und fuer den naechsten
+  // Aufruf aktualisiert. Offline-Startseite als Rueckfallebene, wenn weder
+  // Cache noch Netz etwas liefern.
   if (request.mode === "navigate" || (request.headers.get("accept") || "").indexOf("text/html") !== -1) {
-    event.respondWith(
-      fetch(request).then(function (response) {
-        event.waitUntil(
-          caches.open(CACHE).then(function (cache) {
-            cache.put(request, response.clone()).then(trimCache);
-          })
-        );
+    event.respondWith((async function () {
+      var cache = await caches.open(CACHE);
+      var cached = await cache.match(request);
+      var network = fetch(request).then(function (response) {
+        if (response && response.ok) {
+          event.waitUntil(
+            cache.put(request, response.clone()).then(trimCache)
+          );
+        }
         return response;
       }).catch(function () {
-        return caches.match(request).then(function (matching) {
-          if (matching) return matching;
-          return caches.match(OFFLINE_FALLBACK_PAGE).then(function (fallback) {
-            return fallback || caches.match("/").then(function (home) {
-              return home || Response.error();
-            });
-          });
-        });
-      })
-    );
+        return undefined;
+      });
+      if (cached) {
+        event.waitUntil(network.then(function () { return undefined; }).catch(function () {}));
+        return cached;
+      }
+      return (await network)
+        || await caches.match(OFFLINE_FALLBACK_PAGE)
+        || await caches.match("/")
+        || Response.error();
+    })());
     return;
   }
 
