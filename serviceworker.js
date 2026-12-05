@@ -16,7 +16,7 @@ const PRECACHE_URLS = [
   {% for page in site.html_pages %}"{{ page.url | prepend: site.baseurl }}",
   {% endfor %}{% for recipe in site.recipes %}"{{ recipe.url | prepend: site.baseurl }}",
   {% endfor %}{% for component in site.components %}"{{ component.url | prepend: site.baseurl }}",
-  {% endfor %}{% for file in site.static_files %}{% if file.path contains "images/" or file.path contains "icons/" or file.path contains "assets/" or file.path contains "plugins/" or file.path contains "js/" or file.path contains "search.json" %}"{{ file.path | prepend: site.baseurl }}",
+  {% endfor %}{% for file in site.static_files %}{% if file.path contains "images/" or file.path contains "icons/" or file.path contains "plugins/" or file.path contains "js/" or file.path contains "search.json" %}"{{ file.path | prepend: site.baseurl }}",
   {% endif %}{% endfor %}
 ];
 
@@ -35,7 +35,10 @@ self.addEventListener("install", function (event) {
       // Einzeln cachen: Ein einzelner Fehler (z. B. 404) bricht das
       // komplette Pre-Caching nicht ab.
       return Promise.all(all.map(function (url) {
-        return cache.add(new Request(url, { cache: "reload" })).catch(function () {
+        // "no-cache": unveraenderte Dateien kommen als 304 zurueck, veraenderte
+        // komplett neu. So bleibt der Pre-Cache aktuell, ohne beim Install
+        // alle Dateien (v. a. Bilder) zwangsweise neu herunterzuladen.
+        return cache.add(new Request(url, { cache: "no-cache" })).catch(function () {
           return undefined;
         });
       }));
