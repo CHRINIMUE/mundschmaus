@@ -158,9 +158,12 @@
 
   <link rel="stylesheet" href="{{ site.baseurl }}/css/tailwind.css">
   <link rel="stylesheet" href="https://use.typekit.net/htf0jhw.css">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <!-- Nur die tatsaechlich genutzten Gewichte (400-700, keine Kursivschrift),
+       damit der variable Font nicht die komplette 100-900-Range laedt. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 
   <script>
     (function () {
