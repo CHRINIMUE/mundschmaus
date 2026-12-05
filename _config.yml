@@ -21,7 +21,7 @@ collections:
   recipes:
     output: true
 
-exclude: ['Gemfile', 'Gemfile.lock', 'Rakefile', 'README.md', 'node_modules', 'package.json', 'package-lock.json', 'tailwind.config.js']
+exclude: ['Gemfile', 'Gemfile.lock', 'Rakefile', 'README.md', 'node_modules', 'package.json', 'package-lock.json', 'tailwind.config.js', '_chowdown.sketch', 'skills-lock.json']
 
 translation:
   en:

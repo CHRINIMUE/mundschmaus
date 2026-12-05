@@ -11,3 +11,7 @@ _recipes/.obsidian/workspace.json
 .screenshots/
 
 node_modules/
+
+# KI-Assistent-Skills: laufen lokal, gehoeren nicht ins Repo
+.vibe/
+skills-lock.json
