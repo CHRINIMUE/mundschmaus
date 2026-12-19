@@ -39,4 +39,4 @@ directions:
 
 ---
 
-Klassische, aromatisch gewürzte Lebkuchen mit Orangeat, Zitronat und Schokoladenüberzug. Das Rezept ergibt ca. 60 Lebkuchen – für eine kleinere Menge die Portionszahl im Blog reduzieren (15 Portionen = 1/4 des Teigs, z. B. 3 Eier, 87,5 g Zucker, 50 g Orangeat, 150 g Kuvertüre). Die Prise Salz bleibt immer unverändert.
+Klassische, aromatisch gewürzte Lebkuchen mit Orangeat, Zitronat und Schokoladenüberzug. Das Rezept ergibt ca. 60 Lebkuchen.
