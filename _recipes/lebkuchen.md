@@ -4,7 +4,7 @@ layout: recipe
 title:  "Lebkuchen"
 image: lebkuchen.jpg
 date: 2025-11-18
-servings: 44
+servings: 15
 serving_size: 15
 serving_unit: "Lebkuchen"
 
