@@ -1,8 +1,8 @@
 ---
 
 layout: recipe
-title:  "Kakao-Marmelade"
-image: kakao-marmelade.jpg
+title:  "Kirsch-Orangen-Marmelade"
+image: kirsch-orangen-marmelade.jpg
 date: 2026-12-14
 servings: 4
 
@@ -18,7 +18,7 @@ ingredients:
 
 directions:
 - "[400|g|Süßkirschen] mit den [200|g|Orangenfilets], dem [1|EL|Kakaopulver] und dem [200|g|Gelierzucker 3:1] in einer verschließbaren Schüssel vermengen. Eine [1|x|Zimtstange|Zimtstangen] in das Gemisch legen und zugedeckt ca. 2 Stunden im Kühlschrank ziehen lassen."
-- "Nach 2 Stunden die Mischung in einem ausreichend großen Topf unter ständigem Rühren 3 Minuten sprudelnd kochen lassen. Die Zimtstange entfernen und die Marmelade noch genau eine Minute aufkochen lassen."
+- "Nach 2 Stunden die Mischung in einem ausreichend großen Topf unter ständigem Rühren nach Packungsanleitung des Gelierzuckers sprudelnd kochen lassen, meist ca. 3 Minuten. Anschließend die Zimtstange entfernen."
 - "Die Marmelade sprudelnd heiß in saubere und heiße Gläser füllen, diese gut verschließen und ca. 10 Minuten auf den Kopf stellen."
 
 ---
