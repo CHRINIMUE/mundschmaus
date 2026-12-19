@@ -534,18 +534,14 @@ layout: default
     const mainServingsSelector = document.getElementById("servings-selector");
     const mainServingSize = parseFloat(mainServingsSelector?.getAttribute("data-serving-size")) || 1;
     const mainServingStep = Math.max(mainServingSize, 1);
-    const mainHasServingSize = mainServingSize > 1;
-    const mainInitialServings = mainHasServingSize
-      ? Math.max(mainServingStep, Math.round(mainOriginalServings / mainServingStep) * mainServingStep)
-      : mainOriginalServings;
-    let mainCurrentServings = mainInitialServings;
+    let mainCurrentServings = mainOriginalServings;
 
     function updatePortionNote() {
-      if (!mainHasServingSize) return;
+      if (mainServingSize <= 1) return;
       const note = document.getElementById("portion-note");
       if (!note) return;
-      const portions = Math.round(mainCurrentServings / mainServingSize);
-      note.textContent = portions === 1 ? "(1 Portion)" : `(${portions} Portionen)`;
+      const portions = mainCurrentServings / mainServingSize;
+      note.textContent = portions === 1 ? "(1 Portion)" : `(${formatAmount(portions)} Portionen)`;
     }
 
     function processDirectionText(text, multiplier) {
@@ -568,12 +564,7 @@ layout: default
     }
 
     function updateServings(newServings) {
-      if (mainHasServingSize) {
-        const portions = Math.round(newServings / mainServingStep);
-        if (portions < 1) return;
-        newServings = portions * mainServingStep;
-      }
-      if (newServings < 1) return;
+      if (newServings < mainServingStep) return;
       
       mainCurrentServings = newServings;
       document.getElementById("current-servings").textContent = mainCurrentServings;
@@ -729,10 +720,6 @@ layout: default
         updateComponentServings(currentServings + step);
       });
     });
-
-    if (mainCurrentServings !== mainOriginalServings) {
-      updateServings(mainCurrentServings);
-    }
 
     // Custom Checkbox Styling
     document.querySelectorAll("ul li").forEach(function(li) {

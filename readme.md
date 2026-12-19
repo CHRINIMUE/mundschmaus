@@ -75,13 +75,13 @@ Optional kannst du weiterhin `servings` statt `amount/unit` nutzen, wenn du übe
 Bei Rezepten, die viele einzelne Stücke ergeben (Lebkuchen, Muffins, Stangen …), kannst du definieren, wie viel ein Rezept ergibt und wie viel eine Portion ist:
 
 ```yml
-servings: 45
-serving_size: 15
+servings: 44
+serving_size: 22
 serving_unit: "Lebkuchen"
 ```
 
 - `servings` ist die Gesamtmenge des Rezepts (wie bisher).
-- `serving_size` (optional) ist die Menge pro Portion – "1 Portion = 15 Lebkuchen".
+- `serving_size` (optional) ist die Menge pro Portion – "1 Portion = 22 Lebkuchen".
 - `serving_unit` (optional) ist die Bezeichnung der Menge, z. B. "Lebkuchen" oder "Stangen".
 
-Ohne diese Felder bleibt alles wie bisher ("4 Portionen", ±1). Mit `serving_size` springt der +-/--Selektor um je 1 Portion (z. B. ±15) und zeigt darunter eine ganze Portionsanzahl an. Ist `servings` nicht durch `serving_size` teilbar, werden die Ausgangsmengen auf die nächste ganze Portion gerundet.
+Ohne diese Felder bleibt alles wie bisher ("4 Portionen", ±1). Mit `serving_size` springt der +-/--Selektor um je 1 Portion (z. B. ±22) und zeigt darunter an, wie viele Portionen der aktuellen Menge entsprechen.
