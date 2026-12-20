@@ -295,8 +295,10 @@ layout: default
 <!-- check if it's a component-based recipe, render it -->
   {% if page.components %}
 
-  <div class="components">
-    &darr; {{ site.translation[site.language].component_based }} &darr;
+  <div class="components flex w-full max-w-4xl mx-auto items-center justify-center gap-3 sm:gap-6">
+    <span class="flex-shrink-0 text-2xl text-primary" aria-hidden="true">&larr;</span>
+    <div class="flex-1 min-w-0 text-center">{{ site.translation[site.language].component_based }}</div>
+    <span class="flex-shrink-0 text-2xl text-primary" aria-hidden="true">&rarr;</span>
   </div>
 
   <div class="flex flex-col gap-12">
