@@ -16,10 +16,7 @@ ingredients:
 - 350|g|brauner Zucker
 - 4|EL|Waldhonig
 - 4|TL|Zimt
-- 1|TL|gemahlene Nelke
-- 0.5|TL|Kardamom gemahlen
-- 0.5|TL|Anis gemahlen
-- 0.5|TL|Piment gemahlen
+- 2|TL|Lebkuchengewürz
 - 0.5|TL|fein gehackter Ingwer
 - 1|Prise|Salz
 - 500|g|Mandeln
@@ -31,7 +28,7 @@ ingredients:
 
 directions:
 - "[12|x|Ei|Eier], [350|g|brauner Zucker] und [4|EL|Waldhonig] zu einer dicken Masse verrühren."
-- "Die Gewürze [4|TL|Zimt], [1|TL|gemahlene Nelke], [0.5|TL|Kardamom gemahlen], [0.5|TL|Anis gemahlen], [0.5|TL|Piment gemahlen] und [0.5|TL|fein gehackter Ingwer] hinzugeben, evtl. vorher mahlen oder mörsern. Vor allem bei Anis und Nelke nicht überdosieren. [1|Prise|Salz] unterrühren."
+- "Für das Lebkuchengewürz Nelke, Kardamom, Anis und Piment zu gleichen Teilen mischen, evtl. vorher mahlen oder mörsern. Die Gewürze [4|TL|Zimt], [2|TL|Lebkuchengewürz] und [0.5|TL|fein gehackter Ingwer] hinzugeben. [1|Prise|Salz] unterrühren."
 - "[500|g|Mandeln] und [500|g|Haselnüsse] zur Masse geben und einrühren."
 - "[200|g|Orangeat] und [200|g|Zitronat] mit einem Messer ganz fein hacken, sodass keine Würfelstrukturen mehr zu erkennen sind, und ebenfalls zur Masse geben. Alles ordentlich vermengen und ca. 20 Minuten durchziehen lassen. Je nach Geschmack kann noch Orangenschale hinzugegeben werden."
 - "Die Masse maximal fingerdick auf die [1|Pck|Oblaten (70 oder 90 mm)] streichen. Auf einem Backblech bei 160 °C Heißluft ca. 20 Minuten backen. Nicht wundern, wenn die Lebkuchen noch recht weich sind, wenn sie aus dem Ofen kommen – sie härten an der Luft aus."
